@@ -70,7 +70,7 @@ async function createOrderRecord(order) {
       'Email': order.email || '',
       'Total Price': parseFloat(order.total_price || 0),
       'Currency': order.currency || 'USD',
-      'Order Date': order.created_at,
+      'Order Date': formatDateForAirtable(order.created_at),
       'Financial Status': order.financial_status || '',
       'Fulfillment Status': order.fulfillment_status || 'unfulfilled',
       'Tags': order.tags || '',
@@ -171,6 +171,19 @@ function formatAddress(address) {
   ].filter(Boolean);
   
   return parts.join(', ');
+}
+// Helper function to format date for Airtable
+function formatDateForAirtable(dateString) {
+  if (!dateString) return null;
+  
+  try {
+    // Convert Shopify date format to ISO date (YYYY-MM-DD)
+    const date = new Date(dateString);
+    return date.toISOString().split('T')[0]; // Returns YYYY-MM-DD format
+  } catch (error) {
+    console.error('Error formatting date:', error);
+    return null;
+  }
 }
 
 app.listen(PORT, () => {
